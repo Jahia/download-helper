@@ -18,13 +18,16 @@ node_modules
 node
 yarn-error.log
 .yarn-integrity
-# Webpack chunks (only the main bundle is committed)
+# Vite build output
 src/main/resources/javascript/apps
 
 .env
 **/install-state.gz
 .codegraph
 
-# Jest coverage
+# Vitest coverage
 coverage
 *.swp
+
+# Vite / Module Federation temporary files
+.__*

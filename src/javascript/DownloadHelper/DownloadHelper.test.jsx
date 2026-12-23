@@ -1,4 +1,6 @@
 import React from 'react';
+import {vi} from 'vitest';
+import {useQuery, useMutation} from '@apollo/client';
 import {render, screen, fireEvent, act} from '@testing-library/react';
 import {DownloadHelperAdmin} from './DownloadHelper';
 
@@ -6,28 +8,28 @@ import {DownloadHelperAdmin} from './DownloadHelper';
 // Mocks
 // ---------------------------------------------------------------------------
 
-jest.mock('react-i18next', () => ({
+vi.mock('react-i18next', () => ({
     useTranslation: () => ({t: k => k})
 }));
 
 // Track the mutation trigger mock so tests can configure its resolved value.
-const mockTriggerDownload = jest.fn();
-const mockDeleteFile = jest.fn();
-const mockRefetchFiles = jest.fn();
+const mockTriggerDownload = vi.fn();
+const mockDeleteFile = vi.fn();
+const mockRefetchFiles = vi.fn();
 
-jest.mock('@apollo/client', () => ({
+vi.mock('@apollo/client', () => ({
     gql: (strings, ...values) => {
         const raw = strings.reduce((acc, s, i) => acc + s + (values[i] || ''), '');
         // Extract operation name from the GQL string so callers can be identified.
         const match = raw.match(/(?:query|mutation)\s+(\w+)/);
         return {kind: 'Document', definitions: [{kind: 'OperationDefinition', name: {value: match ? match[1] : ''}}]};
     },
-    useQuery: jest.fn(() => ({})),
-    useMutation: jest.fn()
+    useQuery: vi.fn(() => ({})),
+    useMutation: vi.fn()
 }));
 
 // @jahia/moonstone: return lightweight HTML stand-ins.
-jest.mock('@jahia/moonstone', () => ({
+vi.mock('@jahia/moonstone', () => ({
     Button: ({label, onClick, isDisabled, type}) => (
         <button
             type={type === 'submit' ? 'submit' : 'button'}
@@ -56,8 +58,6 @@ jest.mock('@jahia/moonstone', () => ({
 // ---------------------------------------------------------------------------
 // Helpers
 // ---------------------------------------------------------------------------
-
-const {useQuery, useMutation} = require('@apollo/client');
 
 function setupMocks({infoData, filesData, triggerResult = {data: {downloadHelper: {trigger: true}}}}) {
     // Identify the query by its parsed operation name so re-renders don't skew a counter.
@@ -105,7 +105,7 @@ const defaultFiles = {downloadHelper: {files: []}};
 // ---------------------------------------------------------------------------
 
 beforeEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
 });
 
 describe('DownloadHelperAdmin', () => {

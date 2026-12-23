@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import {useMutation, useQuery} from '@apollo/client';
 import {useTranslation} from 'react-i18next';
 import {Button, Delete, Field, Input, Tooltip, Typography} from '@jahia/moonstone';
-import styles from './DownloadHelper.scss';
+import styles from './DownloadHelper.module.scss';
 import {
     DELETE_DOWNLOADED_FILE,
     GET_DOWNLOAD_HELPER_FILES,
