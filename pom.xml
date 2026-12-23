@@ -4,7 +4,7 @@
   <parent>
     <groupId>org.jahia.modules</groupId>
     <artifactId>jahia-modules</artifactId>
-    <version>8.2.2.0</version>
+    <version>8.2.3.11</version>
     <relativePath />
   </parent>
   <groupId>org.jahia.community</groupId>
@@ -89,6 +89,12 @@
   </repositories>
   <build>
     <plugins>
+      <!-- The jahia-modules 8.2.3.11 parent pins surefire 2.22.2, which cannot run JUnit Platform 1.14 (junit-jupiter 5.14): it discovers no test -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <version>3.6.1</version>
+      </plugin>
       <plugin>
         <artifactId>maven-release-plugin</artifactId>
         <version>3.3.1</version>
