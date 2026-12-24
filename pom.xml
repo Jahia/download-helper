@@ -4,7 +4,7 @@
   <parent>
     <groupId>org.jahia.modules</groupId>
     <artifactId>jahia-modules</artifactId>
-    <version>8.2.1.0</version>
+    <version>8.2.3.11</version>
     <relativePath />
   </parent>
   <groupId>org.jahia.community</groupId>
@@ -20,14 +20,14 @@
     <tag>HEAD</tag>
   </scm>
   <properties>
-    <yarn.arguments>build:production</yarn.arguments>
+    <yarn.arguments>build</yarn.arguments>
     <jahia-module-type>system</jahia-module-type>
 <jahia-deploy-on-site>system</jahia-deploy-on-site>
-    <jahia-depends>serverSettings,graphql-dxm-provider,default</jahia-depends>
+    <jahia-depends>serverSettings,graphql-dxm-provider,default,app-shell=4.1</jahia-depends>
     <sonar.projectKey>org.jahia.community:download-helper</sonar.projectKey>
     <sonar.sources>pom.xml,src/javascript,src/main</sonar.sources>
     <sonar.tests>src/test</sonar.tests>
-    <sonar.exclusions>src/main/resources/javascript/apps/**,**/*.test.jsx,**/*.test.js,src/javascript/index.js,src/main/resources/resources/**</sonar.exclusions>
+    <sonar.exclusions>src/main/resources/javascript/apps/**,**/*.test.jsx,**/*.test.js,src/main/resources/resources/**</sonar.exclusions>
   </properties>
   <dependencies>
     <dependency>
@@ -89,6 +89,12 @@
   </repositories>
   <build>
     <plugins>
+      <!-- The jahia-modules 8.2.3.11 parent pins surefire 2.22.2, which cannot run JUnit Platform 1.14 (junit-jupiter 5.14): it discovers no test -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <version>3.6.1</version>
+      </plugin>
       <plugin>
         <artifactId>maven-release-plugin</artifactId>
         <version>3.3.1</version>
