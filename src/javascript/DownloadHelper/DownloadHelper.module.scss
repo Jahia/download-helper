@@ -96,6 +96,13 @@
   border-color: #767676;
 }
 
+/* Moonstone draws a pale focus ring (1.74:1 on white); the tripled class outranks it. */
+.downloadHelper_input.downloadHelper_input.downloadHelper_input:focus-within {
+  outline: 2px solid #0064a0;
+  outline-offset: 2px;
+  border-color: #0064a0;
+}
+
 .downloadHelper_select {
   width: 100%;
   box-sizing: border-box;
