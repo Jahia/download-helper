@@ -42,7 +42,8 @@
   color: #840d0f;
 }
 
-.downloadHelper_info {
+/* The doubled class outranks the margin of the Moonstone Typography. */
+.downloadHelper_info.downloadHelper_info {
   margin-bottom: var(--moon-spacing-medium);
 }
 
@@ -82,6 +83,12 @@
   flex-direction: column;
   max-width: 720px;
   gap: var(--spacing-medium, 16px);
+}
+
+/* The Field of Moonstone indents its content; the doubled class aligns it with the text of the card. */
+.downloadHelper_field.downloadHelper_field {
+  border-left: 0;
+  padding: 0;
 }
 
 /* The doubled class outranks the light border of the Moonstone Input. #767676 on white = 4.54:1 (SC 1.4.11). */

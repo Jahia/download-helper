@@ -86,7 +86,7 @@ StatusAlerts.propTypes = {
 
 // A required text field with an inline, screen-reader-linked validation error.
 const ValidatedField = ({t, id, errorId, label, placeholder, value, hasError, errorKey, onChange}) => (
-    <Field id={id} label={label}>
+    <Field className={styles.downloadHelper_field} id={id} label={label}>
         <Input
             required
             size="big"
@@ -129,7 +129,7 @@ const DownloadForm = ({t, info, formState, isSubmitted, isTriggering, onSubmit, 
             className={styles.downloadHelper_form}
             onSubmit={onSubmit}
         >
-            <Field id="dh-protocol" label={t('label.protocol')}>
+            <Field className={styles.downloadHelper_field} id="dh-protocol" label={t('label.protocol')}>
                 <select
                     id="dh-protocol"
                     className={styles.downloadHelper_select}
@@ -167,7 +167,7 @@ const DownloadForm = ({t, info, formState, isSubmitted, isTriggering, onSubmit, 
                 onChange={onFilenameChange}
             />
 
-            <Field id="dh-login" label={t('label.login')}>
+            <Field className={styles.downloadHelper_field} id="dh-login" label={t('label.login')}>
                 <Input
                     size="big"
                     className={styles.downloadHelper_input}
@@ -178,7 +178,7 @@ const DownloadForm = ({t, info, formState, isSubmitted, isTriggering, onSubmit, 
                 />
             </Field>
 
-            <Field id="dh-password" label={t('label.password')}>
+            <Field className={styles.downloadHelper_field} id="dh-password" label={t('label.password')}>
                 <Input
                     size="big"
                     className={styles.downloadHelper_input}
@@ -191,6 +191,7 @@ const DownloadForm = ({t, info, formState, isSubmitted, isTriggering, onSubmit, 
             </Field>
 
             <Field
+                className={styles.downloadHelper_field}
                 id="dh-email"
                 label={t('label.email')}
             >
