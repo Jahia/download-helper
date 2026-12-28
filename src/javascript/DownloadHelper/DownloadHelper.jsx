@@ -2,7 +2,7 @@ import React, {useEffect, useRef, useState} from 'react';
 import PropTypes from 'prop-types';
 import {useMutation, useQuery} from '@apollo/client';
 import {useTranslation} from 'react-i18next';
-import {Button, Delete, Field, Input, Tooltip, Typography} from '@jahia/moonstone';
+import {Button, Delete, Field, Header, Input, LayoutContent, Paper, Tooltip, Typography} from '@jahia/moonstone';
 import styles from './DownloadHelper.module.scss';
 import {
     DELETE_DOWNLOADED_FILE,
@@ -89,6 +89,8 @@ const ValidatedField = ({t, id, errorId, label, placeholder, value, hasError, er
     <Field id={id} label={label}>
         <Input
             required
+            size="big"
+            className={styles.downloadHelper_input}
             id={id}
             value={value}
             aria-required="true"
@@ -167,6 +169,8 @@ const DownloadForm = ({t, info, formState, isSubmitted, isTriggering, onSubmit, 
 
             <Field id="dh-login" label={t('label.login')}>
                 <Input
+                    size="big"
+                    className={styles.downloadHelper_input}
                     id="dh-login"
                     value={login}
                     autoComplete="username"
@@ -176,6 +180,8 @@ const DownloadForm = ({t, info, formState, isSubmitted, isTriggering, onSubmit, 
 
             <Field id="dh-password" label={t('label.password')}>
                 <Input
+                    size="big"
+                    className={styles.downloadHelper_input}
                     id="dh-password"
                     type="password"
                     value={password}
@@ -189,6 +195,8 @@ const DownloadForm = ({t, info, formState, isSubmitted, isTriggering, onSubmit, 
                 label={t('label.email')}
             >
                 <Input
+                    size="big"
+                    className={styles.downloadHelper_input}
                     id="dh-email"
                     value={email}
                     isDisabled={!info.isMailActivated}
@@ -208,8 +216,8 @@ const DownloadForm = ({t, info, formState, isSubmitted, isTriggering, onSubmit, 
             <div className={styles.downloadHelper_actions}>
                 <Button
                     type="submit"
+                    size="big"
                     label={isTriggering ? t('label.triggering') : t('label.trigger')}
-                    variant="primary"
                     isDisabled={isTriggering || !url || !filename}
                 />
             </div>
@@ -282,16 +290,16 @@ FilesTable.propTypes = {
 };
 
 const FilesSection = ({t, refreshAreaRef, isFilesLoading, filesError, hasFiles, isEmpty, files, deletingName, onRefresh, onDelete}) => (
-    <div ref={refreshAreaRef} className={styles.downloadHelper_section}>
+    <Paper ref={refreshAreaRef} className={styles.downloadHelper_card}>
         <div className={styles.downloadHelper_section_header}>
-            <h3 id="dh-files-heading" className={styles.downloadHelper_section_title}>
+            <h2 id="dh-files-heading" className={styles.downloadHelper_section_title}>
                 {t('files.title')}
-            </h3>
+            </h2>
             <Button
                 type="button"
                 label={t('label.refresh')}
                 variant="ghost"
-                size="small"
+                size="big"
                 onClick={onRefresh}
             />
         </div>
@@ -323,7 +331,7 @@ const FilesSection = ({t, refreshAreaRef, isFilesLoading, filesError, hasFiles, 
         {isEmpty && (
             <div className={styles.downloadHelper_files_empty}>{t('files.empty')}</div>
         )}
-    </div>
+    </Paper>
 );
 
 FilesSection.propTypes = {
@@ -353,14 +361,16 @@ const DeleteConfirmDialog = ({t, dialogRef, pendingName, isDeleting, onConfirm, 
         <div className={styles.downloadHelper_dialogActions}>
             <Button
                 type="button"
+                size="big"
                 label={t('downloadHelper.deleteDialog.cancel')}
                 isDisabled={isDeleting}
                 onClick={onCancel}
             />
             <Button
                 type="button"
+                size="big"
+                color="danger"
                 label={t('downloadHelper.deleteDialog.confirm')}
-                variant="danger"
                 isDisabled={isDeleting}
                 onClick={onConfirm}
             />
@@ -378,13 +388,29 @@ DeleteConfirmDialog.propTypes = {
     onClose: PropTypes.func.isRequired
 };
 
+const PageLayout = ({t, children}) => (
+    <LayoutContent
+        hasPadding
+        role="region"
+        aria-label={t('downloadHelper.settings')}
+        className={styles.downloadHelper_layout}
+        header={<Header title={t('downloadHelper.settings')}/>}
+    >
+        {children}
+    </LayoutContent>
+);
+
+PageLayout.propTypes = {
+    t: PropTypes.func.isRequired,
+    children: PropTypes.node.isRequired
+};
+
 const NotProcessingServer = ({t}) => (
-    <section aria-labelledby="dh-page-heading" className={styles.downloadHelper_container}>
-        <div className={styles.downloadHelper_page_header}>
-            <h2 id="dh-page-heading">{t('downloadHelper.settings')}</h2>
-        </div>
-        <Typography>{t('downloadHelper.notProcessingServer')}</Typography>
-    </section>
+    <PageLayout t={t}>
+        <Paper className={styles.downloadHelper_card}>
+            <Typography>{t('downloadHelper.notProcessingServer')}</Typography>
+        </Paper>
+    </PageLayout>
 );
 
 NotProcessingServer.propTypes = {
@@ -558,17 +584,21 @@ export const DownloadHelperAdmin = () => {
 
     if (loading) {
         return (
-            <output aria-live="polite" className={styles.downloadHelper_loading}>
-                {t('label.loading')}
-            </output>
+            <PageLayout t={t}>
+                <output aria-live="polite" className={styles.downloadHelper_loading}>
+                    {t('label.loading')}
+                </output>
+            </PageLayout>
         );
     }
 
     if (error) {
         return (
-            <div role="alert" className={styles.downloadHelper_error}>
-                {t('downloadHelper.errors.load.failed')}: {error.message}
-            </div>
+            <PageLayout t={t}>
+                <div role="alert" className={styles.downloadHelper_error}>
+                    {t('downloadHelper.errors.load.failed')}: {error.message}
+                </div>
+            </PageLayout>
         );
     }
 
@@ -583,20 +613,7 @@ export const DownloadHelperAdmin = () => {
     const showEmpty = !filesLoading && !filesError && (!files || files.length === 0);
 
     return (
-        <section aria-labelledby="dh-page-heading" className={styles.downloadHelper_container}>
-            <div className={styles.downloadHelper_page_header}>
-                <h2 id="dh-page-heading">{t('downloadHelper.settings')}</h2>
-            </div>
-
-            <div className={styles.downloadHelper_info}>
-                <p>
-                    {t('downloadHelper.info', {
-                        availableSpace: info.availableSpace,
-                        downloadFolderPath: info.downloadFolderPath
-                    })}
-                </p>
-            </div>
-
+        <PageLayout t={t}>
             {!info.isMailActivated && (
                 <div role="alert" className={`${styles.downloadHelper_alert} ${styles['downloadHelper_alert--warning']}`}>
                     {t('downloadHelper.errors.mail.disabled')}
@@ -605,20 +622,29 @@ export const DownloadHelperAdmin = () => {
 
             <StatusAlerts t={t} triggerStatus={triggerStatus} visibleAlertRef={visibleAlertRef}/>
 
-            <DownloadForm
-                t={t}
-                info={info}
-                formState={{protocol, url, filename, login, password, email}}
-                isSubmitted={submitted}
-                isTriggering={triggering}
-                onSubmit={handleFormSubmit}
-                onProtocolChange={e => setProtocol(e.target.value)}
-                onUrlChange={handleUrlChange}
-                onFilenameChange={handleFilenameChange}
-                onLoginChange={e => setLogin(e.target.value)}
-                onPasswordChange={e => setPassword(e.target.value)}
-                onEmailChange={e => setEmail(e.target.value)}
-            />
+            <Paper className={styles.downloadHelper_card}>
+                <Typography className={styles.downloadHelper_info}>
+                    {t('downloadHelper.info', {
+                        availableSpace: info.availableSpace,
+                        downloadFolderPath: info.downloadFolderPath
+                    })}
+                </Typography>
+
+                <DownloadForm
+                    t={t}
+                    info={info}
+                    formState={{protocol, url, filename, login, password, email}}
+                    isSubmitted={submitted}
+                    isTriggering={triggering}
+                    onSubmit={handleFormSubmit}
+                    onProtocolChange={e => setProtocol(e.target.value)}
+                    onUrlChange={handleUrlChange}
+                    onFilenameChange={handleFilenameChange}
+                    onLoginChange={e => setLogin(e.target.value)}
+                    onPasswordChange={e => setPassword(e.target.value)}
+                    onEmailChange={e => setEmail(e.target.value)}
+                />
+            </Paper>
 
             <FilesSection
                 t={t}
@@ -642,7 +668,7 @@ export const DownloadHelperAdmin = () => {
                 onCancel={handleDeleteCancel}
                 onClose={handleDeleteDialogClose}
             />
-        </section>
+        </PageLayout>
     );
 };
 

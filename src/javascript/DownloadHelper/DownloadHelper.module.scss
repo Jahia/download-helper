@@ -10,11 +10,20 @@
     border: 0;
 }
 
-.downloadHelper_container {
-  font-family: 'Nunito Sans', sans-serif;
-  color: var(--color-dark, #131c21);
-  max-width: 720px;
-  padding: var(--spacing-large, 24px);
+/* The wrapper of LayoutContent wraps its flex column, so the content takes the width of the page. */
+.downloadHelper_layout {
+  flex-wrap: nowrap;
+  width: 100%;
+}
+
+/* The white card that holds the content of the page, on the grey background of the administration. */
+.downloadHelper_card {
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.downloadHelper_card + .downloadHelper_card {
+  margin-top: var(--moon-spacing-medium);
 }
 
 .downloadHelper_loading,
@@ -33,28 +42,8 @@
   color: #840d0f;
 }
 
-.downloadHelper_page_header h2 {
-  margin: 0;
-  padding: 0;
-  margin-left: 1.5625rem;
-  font-size: 1.5625rem;
-  line-height: 1.4;
-  width: 80%;
-}
-
 .downloadHelper_info {
-  margin-bottom: var(--spacing-large, 24px);
-  padding: var(--spacing-medium, 16px);
-  background: var(--color-light, #fdfdfd);
-  border-left: 3px solid var(--color-accent, #00a0e3);
-  border-radius: 0 var(--radius, 4px) var(--radius, 4px) 0;
-
-  p {
-    margin: 0;
-    font-size: 0.8125rem;
-    line-height: 1.5;
-    color: #313740;
-  }
+  margin-bottom: var(--moon-spacing-medium);
 }
 
 .downloadHelper_alert {
@@ -91,7 +80,13 @@
 .downloadHelper_form {
   display: flex;
   flex-direction: column;
+  max-width: 720px;
   gap: var(--spacing-medium, 16px);
+}
+
+/* The doubled class outranks the light border of the Moonstone Input. #767676 on white = 4.54:1 (SC 1.4.11). */
+.downloadHelper_input.downloadHelper_input {
+  border-color: #767676;
 }
 
 .downloadHelper_select {
@@ -127,12 +122,6 @@
   display: flex;
   gap: var(--spacing-small, 8px);
   margin-top: var(--spacing-small, 8px);
-}
-
-.downloadHelper_section {
-  margin-top: var(--spacing-large, 24px);
-  border-top: 1px solid var(--color-gray_light, #dadada);
-  padding-top: var(--spacing-large, 24px);
 }
 
 .downloadHelper_section_header {

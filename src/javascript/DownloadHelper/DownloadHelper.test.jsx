@@ -50,6 +50,9 @@ vi.mock('@jahia/moonstone', () => ({
             onChange={onChange}
         />
     ),
+    Header: ({title}) => <header><h1>{title}</h1></header>,
+    LayoutContent: ({header, hasPadding, children, ...props}) => <div data-padding={hasPadding} {...props}>{header}{children}</div>,
+    Paper: ({children}) => <section>{children}</section>,
     Typography: ({children}) => <span>{children}</span>,
     Tooltip: ({children}) => <>{children}</>,
     Delete: () => <span>Delete</span>
